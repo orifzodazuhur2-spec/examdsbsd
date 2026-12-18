@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Posts{% endblock %}
+{% block content %}
+    <h1>LIst_posts</h1>
+    {% if post %}
+        <ul>
+            {% for post in posts %}
+                <li>
+                    {% if post.image %}
+                        <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                    {% endif %}
+                    <h2>{{ post.title }}</h2>
+                    {% if post.authors %}
+                        <p>{{ post.Authors.name }}</p>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No post</p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+    <h1>Register</h1>
+    {% if error %}
+        <p role="alert">{{ error }}</p>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <div>
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" placeholder="username" required>
+        </div>
+        <div>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="new-assword" required>
+        </div>
+        <div>
+            <label for="password2">Confirm password</label>
+            <input id="password2" name="password2" type="password" placeholder="newpassword" required>
+        </div>
+        <button type="submit">Register</button>
+    </form>
+    <p>you heve acount <a href="{% url 'login' %}">Login</a></p>
+{% endblock %}
